@@ -37,3 +37,13 @@ For a contract change, compare required fields, status values and error handling
 | Report cannot be opened | Verify that the same authorized test user can retrieve the assessment and download its result. | Check file type, readable content and rejection of access by a different account. |
 
 For a task spanning repositories, record only the public contract impact and tests in the public PR. Keep exact module paths, test fixtures, provider configuration and scoring logic in the restricted repo. If access is missing, describe the unverified boundary and finish the consumer checks that can be performed with synthetic responses.
+
+## Naming examples
+
+For public examples use synthetic names such as `sample_scan_01.pdf`. Inside the authorized Python checkout follow existing module conventions. Illustrative names include `report_export.py` for a module, `AssessmentSummary` for a response type, `generate_report` for a function and `test_report_preserves_leading_zeros` for a regression test. Name fields by meaning and units, such as `elapsed_ms`. Keep private provider names, identifiers and decision thresholds out of public Git metadata.
+
+| Artifact | Example |
+|---|---|
+| Branch | `fix/preserve-report-identifiers` |
+| Commit | `test(reporting): cover identifiers with leading zeros` |
+| PR title | `fix(reporting): preserve leading zeros in exported identifiers` |

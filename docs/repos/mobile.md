@@ -45,3 +45,13 @@ The requests and pro-bookings queries poll every five seconds in the inspected s
 ### Reproduce a race
 
 Use two authorized professional test accounts and one synthetic patient booking. Accept from both devices, check the winning assignment on the server, refresh both queues and reopen the patient detail. Record how the losing client recovers. For stale account data, test sign-out followed by a different login on the same device and inspect query cache ownership in src/providers/auth.tsx and src/app/_layout.tsx.
+
+## Naming examples
+
+Keep Expo route files lowercase, for example `src/app/patient.tsx`. Follow `app-tabs.tsx` and `app-tabs.web.tsx` for platform variants with the same exported component name. Prefer `booking-summary.tsx` exporting `BookingSummary` for a reusable view. Use `useBookingDetail` for a hook and `selectedBookingId` for screen state. Preserve the existing query key `['booking-detail', selectedBookingId]` when invalidating that detail. Keep the list key `['bookings']` separate.
+
+| Artifact | Example |
+|---|---|
+| Branch | `fix/refresh-booking-status` |
+| Commit | `fix(patient): invalidate booking detail after cancellation` |
+| PR title | `fix(bookings): refresh the patient list and detail after cancellation` |

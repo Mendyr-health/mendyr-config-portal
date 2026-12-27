@@ -74,10 +74,43 @@ Start with the surface the user names. Follow its actual request to the register
 Local rules and existing contracts take precedence. The following are proposed defaults where a repo has no rule. Branch history varies.
 
 1. Run git status -sb, git remote show origin and git log -5 --oneline per checkout. Verify the PR base and deployed branch separately. Backend main and 1nov diverge. Never combine them automatically. Preserve unrelated work, including untracked files.
-2. Name branches feature/booking-reschedule, fix/token-refresh, docs/service-map, architecture/config-client or chore/update-sdk. Use the same short task slug across affected repos. Use PascalCase components, camelCase TS functions and hooks starting with use, snake_case Python modules and functions, PascalCase schemas. Match adjacent routes and wire keys exactly.
-3. Prefer focused imperative commits such as “fix(auth): handle expired refresh tokens”. One PR per changed repo. Link the issue and companion PRs, describe behavior, affected roles, contract examples with fake data, tests, screenshots for UI, migration order and rollback. Follow each PR template.
+2. Choose a branch and scope using the [naming conventions](#naming-conventions). Share the task slug across companion branches.
+3. Open one PR per changed repo. Link the issue and companion PRs, describe behavior, affected roles, contract examples with fake data, tests, screenshots for UI, migration order and rollback. Follow each PR template.
 4. Add compatible API fields first. Test old clients, missing values and permission failures. Release server support before consumers, especially installed mobile versions. Retire old fields only after adoption. For rollback restore compatible clients before dropping server support.
 5. Run the guide’s checks in each changed checkout. Report what ran, failures and untested paths. Use synthetic records. Never copy secrets, real patient documents or private service internals into public PRs. Do not run production workflows as tests.
+
+## Naming conventions
+
+These defaults apply when a repository has no more specific rule. Examples in the guides illustrate proposed changes. Check existing identifiers before adding new ones.
+
+### Branches
+
+Use `<category>/<short-kebab-case-task>`. Name the action and its object. For example, use `fix/refresh-booking-status` in both clients when fixing the same stale status. Use the category appropriate to each repo even if a companion change has a different type.
+
+| Branch category | Commit or PR type | Example branch |
+|---|---|---|
+| feature | feat | `feature/add-booking-filters` |
+| fix or existing bugfix | fix | `fix/handle-expired-session` |
+| architecture | refactor for a behavior-preserving change | `architecture/extract-api-client` |
+| tech-debt or chore | test, chore, build or ci | `chore/test-booking-retries` |
+| docs | docs | `docs/map-config-readers` |
+
+### Commit messages and PR titles
+
+Use **`type(scope): imperative summary`** for both. Use a lowercase type, a short lowercase feature scope such as `auth`, `app-config` or `bookings`, and a verb describing the change. Omit the trailing period. Use `perf` for performance improvements and `style` for formatting-only work. Put issue links and lengthy context in the body unless local rules require a title prefix.
+
+- One commit describes one reviewable change. For example, `test(bookings): cover duplicate acceptance`.
+- The PR title describes the overall result. For example, `fix(bookings): prevent two professionals from accepting the same booking`. Use the same title for a squash commit if appropriate.
+- For an incompatible contract change, use `feat(bookings)!: require a cancellation reason` and add a `BREAKING CHANGE:` footer explaining migration and deployment order. Check older mobile versions before removing compatibility.
+- Replace vague titles such as `fix: changes` with a specific action such as `fix(auth): clear cached bookings on logout`. Mark drafts in GitHub. Keep branch names and titles free of personal data.
+
+### Code and contract names
+
+Use PascalCase for components, types and Python classes. Use camelCase for TypeScript functions and variables, use-prefixed hooks, snake_case for Python functions and modules, and UPPER_SNAKE_CASE for environment keys. Match existing filenames in the target directory. Name booleans by the question they answer, such as `isActive`, `hasAccess` or `canWrite`. Include units in ambiguous names, such as `timeoutMs` or `amount_paise`.
+
+Keep route segments, JSON keys, config keys, database columns and query keys stable. Translate wire names at a deliberate boundary, for example `booking_id` to `bookingId` in a client adapter. Search readers and writers before renaming a shared identifier.
+
+See examples for [web](docs/repos/web.md#naming-examples), [console](docs/repos/console.md#naming-examples), [mobile](docs/repos/mobile.md#naming-examples), [core](docs/repos/core.md#naming-examples) and [assessment](docs/repos/assessment.md#naming-examples).
 
 ## Keeping this useful
 

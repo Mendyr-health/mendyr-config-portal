@@ -47,3 +47,13 @@ Use npm ci, npm run dev, npm run lint, npm run type-check, npx prettier --check 
 For super-admin changes inspect `src/features/super-admin/useAdmins.ts` and `useAuditLogs.ts`. For nurse search inspect `src/features/admin/useNurses.ts`. Check the [route index](routes.md) and any gateway before assuming these client paths are implemented. Search both backend refs for waitlist and contacts when debugging lead capture.
 
 For a lead that appears missing, inspect `src/features/admin/useWaitlist.ts` and `useContacts.ts`. Both read /api/v1/search with query parameters. Compare the filters and returned fields with the original submission before changing either form. A successful write alone cannot establish that the admin list can retrieve it.
+
+## Naming examples
+
+Use lowercase route segments such as `become-a-nurse` and preserve `[slug]` for dynamic service paths. Use `ServiceCard.tsx` for a feature component beside PascalCase peers and `useServices.ts` for its feature hook. Shared hooks follow adjacent files such as `src/hooks/use-auth.ts`. Follow `authSlice.ts` for Redux modules, `selectCurrentUser` for a selector and `handleWaitlistSubmit` for an event handler. Changing a label must preserve the service slug unless the task includes URL migration.
+
+| Artifact | Example |
+|---|---|
+| Branch | `feature/add-service-filters` |
+| Commit | `feat(services): filter cards by category` |
+| PR title | `feat(services): let visitors filter home care services by category` |

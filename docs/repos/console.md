@@ -48,3 +48,13 @@ Start in `src/app/(portal)/<route>/page.tsx`. For new navigation use `src/compon
 2. Check NEXT_PUBLIC_API_BASE_URL and inspect the resulting request for a duplicated /api/v1. A failed /auth/token/refresh can emit portal:session-expired. Verify the login redirect and that the old data disappears.
 3. Follow useUrlParam → useDebounced → useResource. Check loader dependencies and the enabled flag. Previous results may stay visible during refresh. After a mutation inspect reload or setData, then hard-refresh to confirm persistence.
 4. For a 404 on registry or reopen, compare the deployed backend revision with [the route table](routes.md) before changing the URL. A route present only on 1nov needs matching server support.
+
+## Naming examples
+
+Use a kebab-case route folder such as `src/app/(portal)/app-config/` with the framework filename `page.tsx`. Follow `ConfigKeyEditor.tsx` for PascalCase component files and `useResource.ts` for hook files. Name the resource client `registryApi`, a record type `RegistryEntry`, a handler `handleReset` and a write permission `canWrite`. Use `configId` for the saved row and `configKey` for the logical setting. Preserve existing URL filter names when changing display labels.
+
+| Artifact | Example |
+|---|---|
+| Branch | `fix/refresh-config-after-reset` |
+| Commit | `test(app-config): cover reset with an existing override` |
+| PR title | `fix(app-config): show the effective default after reset` |

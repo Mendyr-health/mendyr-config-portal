@@ -59,3 +59,13 @@ uv run pytest tests/unit/test_pricing_service.py tests/integration/test_health.p
 ```
 
 At this snapshot main has pricing and health tests. Neither exercises the full booking lifecycle. Add focused coverage for the transition or request you change. Inspect the migration chain under alembic for schema changes. Include a compatibility plan for existing rows, older app versions and queued tasks.
+
+## Naming examples
+
+Follow `endpoints/bookings.py` for plural resource modules, `services/booking_service.py` for a domain service and `repositories/booking_repo.py` for persistence. Use `BookingService`, `create_booking`, `BookingCreateIn` and `BookingRead` for the class, method, input and output. Preserve `booking_id` in path parameters. Name a new test `test_cancel_rejects_unowned_booking` in `tests/unit/test_booking_service.py` if it exercises the isolated service. Use a descriptive migration slug such as `add_booking_cancel_reason` with the generated Alembic revision ID.
+
+| Artifact | Example |
+|---|---|
+| Branch | `fix/reject-unowned-booking` |
+| Commit | `test(bookings): cover cancellation by another patient` |
+| PR title | `fix(bookings): enforce ownership before cancellation` |
