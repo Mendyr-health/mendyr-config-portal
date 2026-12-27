@@ -99,3 +99,18 @@ src/lib/                  API client, auth, formatting (en-IN money, IST dates),
 - Booking status counts on the Bookings tabs come from the dashboard overview (all-time),
   not from the current search or date filter.
 - Sorting a table column sorts the rows on the current page; the server decides page order.
+
+## Opening a single repository in an agent
+
+Each checkout includes its own instructions. For refreshes, put the portal beside the repos you maintain. Run these commands from mendyr-config-portal after changing or pulling the shared guides:
+
+```sh
+python3 scripts/sync_agent_guides.py
+python3 scripts/sync_agent_guides.py --check
+```
+
+The script reads the local portal files and updates managed blocks in each sibling. Missing checkouts are skipped. Review git status in each repository. The script does not commit or push. Keep local instructions outside the mendyr-guide markers. The portal-only Next.js section stays in this checkout.
+
+Codex reads AGENTS.md. Claude Code imports it from CLAUDE.md. Copilot uses .github/copilot-instructions.md. Antigravity has an always-on workspace rule under .agents/rules with a legacy .agent/rules copy. Start a fresh session after refreshing the files. With automatic instructions enabled, ask “Which guide applies here, and what PR title format should I use?” Verify the answer names the matching guide and type(scope): imperative summary.
+
+The embedded snapshot works without sibling access. Future pulls of this portal require another sync. Commit refreshed instructions in each affected repo so teammates and cloud agents receive them on their next pull.
