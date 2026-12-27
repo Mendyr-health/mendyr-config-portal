@@ -69,3 +69,7 @@ Follow `endpoints/bookings.py` for plural resource modules, `services/booking_se
 | Branch | `fix/reject-unowned-booking` |
 | Commit | `test(bookings): cover cancellation by another patient` |
 | PR title | `fix(bookings): enforce ownership before cancellation` |
+
+## Public website configuration
+
+On `1nov`, `app/core/config_registry.py` defines `WebsiteConfig` for `app.website`. The portal uses `PUT /api/v1/configs/by-key/app.website` with an admin account. The public site reads `GET /api/v1/configs/app?platform=web`. Only publish public copy. Existing config storage handles overrides without a migration. Check defaults, rejected links, saved overrides and reset with `tests/integration/test_premium_rules.py -k public_website_config` against a disposable local test database.
