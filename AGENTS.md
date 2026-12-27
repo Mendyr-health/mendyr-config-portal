@@ -1,3 +1,50 @@
+# Mendyr engineering map
+
+This repo hosts the shared map. Paths in each guide are relative to the checkout named in the table. Open the parent Mendyr folder for cross-repo work and reference mendyr-config-portal/AGENTS.md explicitly. Read the target repo’s own instructions first. The Next.js rules below apply to console code only.
+
+## Where to start
+
+| Guide | Local checkout | Responsibility and architecture |
+|---|---|---|
+| [Web](docs/repos/web.md) | mendyr-frontend | Next.js App Router, React, TypeScript, Tailwind. Public website, forms, role dashboards. |
+| [Core](docs/repos/core.md) | Mendyr-Backend | GitHub mendyr-backend. FastAPI, Pydantic, SQLAlchemy, Alembic, Celery. Business rules and persisted state. |
+| [Mobile](docs/repos/mobile.md) | mendyr-mobilev1 | Expo Router, React Native, TypeScript. Patient and professional device flows. |
+| [Console](docs/repos/console.md) | mendyr-config-portal | Next.js, TypeScript, Tailwind. Operator tools and configuration. |
+| [Assessment](docs/repos/assessment.md) | Restricted access | Document assessment and review handoff. |
+
+## Change routing
+
+Start with the surface the user names. Follow its actual request to the registered route, schema, service and storage. Search each consumer for the path and field before deciding scope. Record reviewed repos even when no edits are needed.
+
+| Request | Start | Check alongside it |
+|---|---|---|
+| SEO, founders, public navigation | Web public routes | Static content stays local. For forms verify handler, validation, submission and errors. |
+| Login, refresh, roles | Core auth and dependencies | Web, mobile, console session storage, expiry, role gates and logout |
+| Booking cancellation or status | Core bookings, visits and notification service | Patient and professional views, console bookings, payment/refund consequences and push destinations |
+| Prices, offers, service availability | Core catalog, pricing and configs | Console catalogue and configs, mobile checkout, web service copy. Compare displayed and charged units. |
+| Professional approval | Core professionals and console verification | Mobile professional state, notifications, web nurse onboarding. Trace actual assessment calls before assuming integration. |
+| OCR, score weights, report format | Assessment | Check consumers of the result and manual review thresholds. Keep approval policy separate from extraction. |
+| Push delivery | Core push integration and worker | Mobile registration, permissions, foreground handling and tap route |
+| Revenue, wallet or refunds | Core payments, wallet, payouts and webhooks | Console metrics, mobile receipts, web consumers. Test retries and duplicate events. |
+
+## Working agreement
+
+Local rules and existing contracts take precedence. The following are proposed defaults where a repo has no rule. Branch history varies.
+
+1. Run git status -sb, git remote show origin and git log -5 --oneline per checkout. Verify the PR base and deployed branch separately. Backend main and 1nov diverge. Never combine them automatically. Preserve unrelated work, including untracked files.
+2. Name branches feature/booking-reschedule, fix/token-refresh, docs/service-map, architecture/config-client or chore/update-sdk. Use the same short task slug across affected repos. Use PascalCase components, camelCase TS functions and hooks starting with use, snake_case Python modules and functions, PascalCase schemas. Match adjacent routes and wire keys exactly.
+3. Prefer focused imperative commits such as “fix(auth): handle expired refresh tokens”. One PR per changed repo. Link the issue and companion PRs, describe behavior, affected roles, contract examples with fake data, tests, screenshots for UI, migration order and rollback. Follow each PR template.
+4. Add compatible API fields first. Test old clients, missing values and permission failures. Release server support before consumers, especially installed mobile versions. Retire old fields only after adoption. For rollback restore compatible clients before dropping server support.
+5. Run the guide’s checks in each changed checkout. Report what ran, failures and untested paths. Use synthetic records. Never copy secrets, real patient documents or private service internals into public PRs. Do not run production workflows as tests.
+
+## Keeping this useful
+
+When adding a feature, update its guide with entry point, data owner, callers, test and failure cases. Recheck paths after moves. Compare git rev-parse --short HEAD to each guide’s baseline. Use git diff <baseline> HEAD --stat inside that repo. Check remote branches before assuming a feature is absent.
+
+When a feature changes ownership, update this map and link the guide PR from the implementation PR. Keep private implementation notes in the restricted checkout.
+
+## Console framework instructions
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know

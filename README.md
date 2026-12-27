@@ -1,5 +1,7 @@
 # Mendyr Admin Console (config portal)
 
+[Engineering map and agent instructions](AGENTS.md) · [Repository guides](docs/repos/)
+
 The super-admin console for [Mendyr](../Mendyr-Backend): verify professionals, run day-to-day
 operations, and control what the patient and professional apps show through typed,
 server-validated config.
