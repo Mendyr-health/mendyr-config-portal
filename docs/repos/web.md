@@ -1,5 +1,27 @@
 # Web · 675e0ca
 
+## Architecture and tech stack
+
+The Next.js App Router prebuilds the site. Interactive components run in the browser and call the configured API. Use package-lock.json for exact dependency versions and next.config.ts for export constraints.
+
+| Concern | Locked stack | Responsibility |
+|---|---|---|
+| Runtime and build | Next.js 16.2.6, React 19.2.4, TypeScript 5.9.3 | Static export to out/. Images use unoptimized delivery. Check remotePatterns before adding image sources. |
+| Styling | Tailwind CSS 4.3.3 via @tailwindcss/postcss, Radix UI, class-variance-authority, clsx and tailwind-merge | Reuse src/components/ui and src/lib/utils.ts. Check focus, keyboard interaction and responsive behavior when composing primitives. |
+| Shared state | Redux Toolkit 2.12.0, React Redux 9.3.0 and RTK Query | src/store/index.ts, hooks.ts, api.ts and slices/{appSlice,authSlice,nurseSlice}.ts. Keep screen-only form state local. |
+| Forms and data | React Hook Form 7.83.0, resolver adapters, Zod 3.25.76 and Yup 1.7.1 | Inspect the form’s existing resolver and validation files before choosing a schema library. Align transformed output with the submitted JSON. |
+| Presentation | Framer Motion 12.43.0, Lucide, Sonner, TanStack Table 8.21.3 and Recharts 2.15.4 | Inspect existing feature components before adding animation, tables or graphs. Verify a dependency is imported on the relevant screen. |
+| Language and analytics | i18next, react-i18next and @next/third-parties | src/app/layout.tsx wraps StoreProvider in I18nProvider, mounts the toaster and conditionally includes Google Analytics. Check src/i18n and src/lib/analytics.ts. |
+
+### Choose the right data path
+
+- A direct apiFetch caller supplies the full path and handles the Response. Check response.ok, the JSON envelope and the local error path. The login page also has a mock fallback.
+- RTK Query in src/store/api.ts uses fetchBaseQuery with /api/v1/ already appended and cookie credentials included. Check the registered endpoints, middleware and cache keys before adding an endpoint. Avoid fetching the same record through both clients without an explicit refresh strategy.
+- Static content is fixed during export. A new dynamic URL needs build-time parameters or a different rendering plan. For requests that need secrets, implement the operation in the authorized backend. NEXT_PUBLIC variables are visible in browser bundles.
+- For deployment discrepancies compare the deployed SHA, the build-time API origin and the generated out/index.html. Test a direct nested URL as well as client navigation. Check credentialed CORS for the exact website origin.
+
+## Feature entry points
+
 Start at src/app/layout.tsx and src/app/globals.css for shared layout, fonts and scrolling. In src/app/(public), page.tsx is the marketing homepage, about owns founders, services owns service pages, contact handles enquiries and become-a-nurse is professional acquisition. Parentheses are route groups and do not appear in the URL. Check robots.ts and sitemap.ts for new public pages.
 
 For login and patient registration trace src/app/(auth) into src/lib/api-client.ts. NEXT_PUBLIC_API_URL is the origin. Callers supply the path including its prefix. Login also references mock-session.ts. Check actual token use before treating a dashboard as connected. Follow src/app/(dashboard) into src/features/{patient,nurse,admin,super-admin}. Reuse src/components, src/lib/validators, schemas and date-of-birth.ts before duplicating form logic.

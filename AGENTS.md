@@ -12,6 +12,18 @@ This repo hosts the shared map. Paths in each guide are relative to the checkout
 | [Console](docs/repos/console.md) | mendyr-config-portal | Next.js, TypeScript, Tailwind. Operator tools and configuration. |
 | [Assessment](docs/repos/assessment.md) | Restricted access | Document assessment and review handoff. |
 
+## Architecture at a glance
+
+| Guide | Execution model | State and integration boundary |
+|---|---|---|
+| [Website](docs/repos/web.md#architecture-and-tech-stack) | Next.js static export served by Vercel | Redux and browser fetch. Inspect direct calls and RTK Query separately. |
+| [Console](docs/repos/console.md#architecture-and-tech-stack) | Next.js App Router and protected browser views | Per-tab bearer session, URL filters and resource hooks |
+| [Mobile](docs/repos/mobile.md#architecture-and-tech-stack) | Expo Router on native devices and web | React Query cache and platform-specific token storage |
+| [Core](docs/repos/core.md#architecture-and-tech-stack) | FastAPI processes plus Celery worker and scheduler | PostgreSQL/PostGIS, Redis and external providers |
+| [Assessment](docs/repos/assessment.md#architecture-and-tech-stack) | Restricted Python API | Confirm the authorized contract before assuming a connection to core |
+
+For a shared change, identify which process owns the value, when it is computed and which clients cache it. For example, a catalogue update can reach the mobile API immediately while a static web service page still needs a new export. Dependency versions in the guides describe inspected files. Check the current lockfile or manifest before selecting an API.
+
 ## Before editing across repositories
 
 Use the [API handler index](docs/repos/routes.md) to match a request to its Python handler on each backend branch. Check the deployed revision before choosing a base. A branch comparison cannot identify the running version.

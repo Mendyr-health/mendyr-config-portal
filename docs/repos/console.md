@@ -1,5 +1,28 @@
 # Operations console · e003261
 
+## Architecture and tech stack
+
+The portal is a Next.js App Router application with a browser-side REST client. The backend owns persistence and permission checks. Versions below come from package-lock.json.
+
+| Layer | Implementation | Where to change it |
+|---|---|---|
+| Rendering | Next.js 16.3.3, React and React DOM 19.2.4, strict mode | next.config.ts, src/app/layout.tsx and the protected route group. Use the default Next build output here. |
+| UI | Tailwind CSS 3.4.19, PostCSS 8.5.26, Autoprefixer 10.5.4 | tailwind.config.ts, postcss.config.mjs, src/app/globals.css and src/components/ui. Check the version before copying web styles. |
+| State | React context, local hooks, URL parameters and browser fetch | src/lib/AuthProvider.tsx, useResource.ts and useUrlParam.ts. Keep shareable filters in the URL and transient form drafts in the editor. |
+| Contract | TypeScript 5.9.3 and hand-maintained types | src/lib/types.ts describes payloads. src/lib/api.ts owns HTTP status handling, envelope decoding and resource methods. |
+| Checks | ESLint 9.39.5 and typescript-eslint 8.68.0 | eslint.config.mjs and tsconfig.json. Validate responses with a fixture because TypeScript types disappear at runtime. |
+
+### Page and session lifecycle
+
+1. The root layout wraps the tree in AuthProvider and ToastProvider. The portal layout applies AuthGuard before displaying PortalShell. Keep the login route reachable after a session expires.
+2. tokenStore.ts reads sessionStorage per browser tab. Check initialization before redirecting a user on refresh. Treat token claims decoded by jwt.ts as UI input. The server must authorize each mutation.
+3. The request helper adds a bearer token, attempts token refresh on eligible failures and limits the retry. Follow the session-expired event into the provider when refresh fails. Reproduce with two tabs to separate local session state from a server refusal.
+4. A successful response carries success, data, meta and error fields. Check what the helper returns before reading pagination metadata. Keep the environment origin and API prefix in one place when adding a client method.
+
+**Design decision:** for a new read-only metric, extend the dashboard response and dashboardApi if the metric shares its filters. For independently paginated records, use a separate loader with URL-backed pagination. Verify that back and forward navigation restore the same results.
+
+## Feature entry points
+
 Read AGENTS.md and CLAUDE.md, including the installed Next.js documentation rule. Start at src/app/login and src/app/(portal)/layout.tsx. Dashboard and activity are operational views. Users, professionals and verification support account review. Bookings and query-info cover operations. Catalogue, configs and app-config control separate settings. Locate the actual resource key and save request before changing defaults.
 
 Trace src/lib/AuthProvider.tsx, tokenStore.ts and jwt.ts into api.ts. NEXT_PUBLIC_API_BASE_URL is the origin and the client adds /api/v1. Use types.ts, labels.ts, format.ts, useResource.ts and useUrlParam.ts for existing data shapes, display and filter behavior. Match backend admin, configs and resource endpoints. Check mobile readers when changing a config value or its type. Never rely on hiding a button for authorization.
