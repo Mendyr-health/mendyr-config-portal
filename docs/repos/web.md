@@ -57,3 +57,7 @@ Use lowercase route segments such as `become-a-nurse` and preserve `[slug]` for 
 | Branch | `feature/add-service-filters` |
 | Commit | `feat(services): filter cards by category` |
 | PR title | `feat(services): let visitors filter home care services by category` |
+
+## Public website settings
+
+The public layout mounts `WebsiteProvider` in `src/lib/website.tsx`. It reads `configs["app.website"]` from `GET /api/v1/configs/app?platform=web` once per mount. The backend owns the defaults and saved values. Home, About Us, Contact, header and footer share the result. Use bundled copy when the request fails or validation fails. Check a direct page load, a custom tab, an edited contact address, and reset after refresh.

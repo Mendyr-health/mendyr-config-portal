@@ -1,3 +1,4 @@
+import { WebsiteEditor, validateWebsite } from "./WebsiteEditor";
 import type { ComponentType } from "react";
 
 import type { IconName } from "@/components/ui/Icon";
@@ -46,6 +47,7 @@ export const EDITORS: Record<string, EditorSpec> = {
   "app.home": { component: HomeEditor, icon: "layout" },
   "app.banners": { component: BannersEditor, icon: "megaphone", validate: validateBanners },
   "app.onboarding": { component: OnboardingEditor, icon: "smartphone" },
+  "app.website": { component: WebsiteEditor, icon: "text", validate: validateWebsite },
   "app.copy": { component: CopyEditor, icon: "text" },
   "app.support": { component: SupportEditor, icon: "lifebuoy" },
   "app.version": { component: VersionEditor, icon: "refresh", validate: validateVersion },

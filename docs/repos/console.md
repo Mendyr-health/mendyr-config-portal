@@ -58,3 +58,7 @@ Use a kebab-case route folder such as `src/app/(portal)/app-config/` with the fr
 | Branch | `fix/refresh-config-after-reset` |
 | Commit | `test(app-config): cover reset with an existing override` |
 | PR title | `fix(app-config): show the effective default after reset` |
+
+## Public website editor
+
+Open App Config → Content → Public website. `src/components/config/editors/WebsiteEditor.tsx` edits `app.website` through the registry flow above. Admins and super admins can save. Treat every field as public. Use synthetic copy to test a tab and testimonial, verify a malformed URL disables Save, then save, reload, inspect the public site and reset. If the key is absent, check that the target API includes the website registry entry.
