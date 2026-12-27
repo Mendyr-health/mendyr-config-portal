@@ -12,6 +12,36 @@ This repo hosts the shared map. Paths in each guide are relative to the checkout
 | [Console](docs/repos/console.md) | mendyr-config-portal | Next.js, TypeScript, Tailwind. Operator tools and configuration. |
 | [Assessment](docs/repos/assessment.md) | Restricted access | Document assessment and review handoff. |
 
+## Before editing across repositories
+
+Use the [API handler index](docs/repos/routes.md) to match a request to its Python handler on each backend branch. Check the deployed revision before choosing a base. A branch comparison cannot identify the running version.
+
+| Client | Origin variable | Path handling |
+|---|---|---|
+| Website | NEXT_PUBLIC_API_URL | apiFetch receives the whole path, including /api/auth or /api/v1 |
+| Console | NEXT_PUBLIC_API_BASE_URL | request adds /api/v1 |
+| Mobile | EXPO_PUBLIC_API_URL | api adds /api/v1. Use a reachable host on physical devices. |
+
+### Example: a professional cannot accept a booking
+
+1. In mobile src/app/pro.tsx capture the request ID, HTTP method and status with synthetic data. Compare the open queue and assigned list.
+2. In core check POST /bookings/{booking_id}/accept on the deployed branch. Inspect permissions and concurrent assignment before editing UI state.
+3. Compare patient.tsx detail and console bookings after refresh. If the server already returns the right state, narrow the edit to the stale client.
+4. In the PR list each repo inspected, the observed failure, the smallest change, verification results and any deployment dependency.
+
+### Find the owner quickly
+
+From the parent directory, run these read-only searches. Use git grep for tracked code so local build artifacts and environment files stay out of results.
+
+```sh
+git -C mendyr-config-portal grep -n registryApi -- src
+git -C Mendyr-Backend grep -n '/registry' origin/1nov -- app/api
+git -C mendyr-mobilev1 grep -n 'professional/requests' -- src
+git -C mendyr-frontend grep -n 'apiFetch(' -- src/app
+```
+
+To refresh the index, fetch origin in Mendyr-Backend, then run `python3 scripts/api_map.py` in mendyr-config-portal with both checkouts side by side. Review added and removed routes against router registration before committing. Keep new private endpoints out of public documentation.
+
 ## Change routing
 
 Start with the surface the user names. Follow its actual request to the registered route, schema, service and storage. Search each consumer for the path and field before deciding scope. Record reviewed repos even when no edits are needed.
